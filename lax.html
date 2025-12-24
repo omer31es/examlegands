@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGENDS PLATFORM | Zoology Exam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&family=Outfit:wght@300;500;700&display=swap');
+
+        :root {
+            /* === LEGENDARY PALETTE: The Emerald Empire === */
+            --bg-deep: #000908;
+            --bg-gradient: radial-gradient(circle at 50% 30%, #001f1a, #000000);
+            --primary-dark: #002e22;
+            --primary: #05664F;
+            --primary-light: #4ADE80;
+            --primary-glow: rgba(74, 222, 128, 0.4);
+            --gold-dark: #8a6e28;
+            --gold: #D4AF37;
+            --gold-light: #F9E79F;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --gold-gradient: linear-gradient(to bottom, #FFFFFF 30%, var(--gold-light) 70%, var(--gold) 100%);
+            --glass-surface: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #F4F4F5;
+            --text-muted: #94A3B8;
+            --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes textGlowPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 8px var(--primary-glow);
+            }
+
+            50% {
+                text-shadow: 0 0 15px var(--primary-glow);
+            }
+        }
+
+        @keyframes goldGlowPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px var(--gold-glow);
+            }
+
+            50% {
+                text-shadow: 0 0 20px var(--gold-glow);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-user-select: none !important;
+            user-select: none !important;
+            /* Performance Hint */
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Anti-Screenshot Overlay */
+        body.screenshot-protection {
+            filter: blur(50px) !important;
+            transition: filter 0.3s ease;
+        }
+
+        #security-barrier {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 99999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            direction: rtl;
+            min-height: 100vh;
+        }
+
+        /* Particles Background - Optimized */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: var(--bg-gradient);
+        }
+
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'opacity='0.15'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: overlay;
+        }
+
+        /* Glass Panel - Optimized Blur */
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(8px) saturate(140%);
+            /* Optimized further from 12px */
+            -webkit-backdrop-filter: blur(8px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            max-width: 800px;
+            width: 95%;
+            margin: 50px auto;
+            position: relative;
+            animation: fadeIn 0.5s var(--ease-smooth);
+            /* Sped up animation */
+            will-change: transform, opacity;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .premium-text-gradient {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            font-weight: 900;
+            margin-bottom: 30px;
+            animation: goldGlowPulse 4s infinite ease-in-out;
+        }
+
+        /* Form Elements */
+        input#studentName {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input#studentName:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .legendary-btn {
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold), var(--gold-dark));
+            color: #1a1a00;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s var(--ease-smooth);
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+            will-change: transform, filter;
+        }
+
+        .legendary-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            /* Reduced complexity */
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Question & Options */
+        #question-container {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            will-change: opacity, transform;
+        }
+
+        .question-box {
+            background: rgba(5, 102, 79, 0.15);
+            border: 1px solid var(--primary);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary-light);
+            animation: textGlowPulse 5s infinite ease-in-out;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--gold);
+            transform: translateX(-5px);
+        }
+
+        .option.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-light);
+            box-shadow: 0 0 15px var(--primary-glow);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Analysis Table */
+        .analysis-container {
+            margin-top: 40px;
+            text-align: right;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 10px;
+        }
+
+        .analysis-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .analysis-q {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .analysis-text {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .analysis-explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .alert-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .glass-panel {
+                padding: 25px;
+                margin: 20px auto;
+            }
+
+            .question-box {
+                font-size: 1.2rem;
+            }
+
+            .premium-text-gradient {
+                font-size: 2.2rem;
+            }
+
+            .legendary-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="grain-overlay"></div>
+    <div id="alert" class="alert-box"></div>
+
+    <div id="start-screen" class="glass-panel">
+        <h1 class="premium-text-gradient" style="font-size: 3.5rem;">علم الحيوان ج2</h1>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 1.2rem;">تحدي الأساطير
+            ينتظرك.. أثبت قوتك الآن!</p>
+        <input type="text" id="studentName" placeholder="أدخل اسمك الثلاثي كاملاً" autocomplete="off">
+        <button class="legendary-btn" onclick="startExam()">ابدأ التحدي </button>
+        <div style="margin-top: 30px; text-align: center; font-size: 0.85rem; color: #64748b;">
+            • نتمنى لكم التوفيق •
+        </div>
+    </div>
+
+    <div id="exam-screen" class="glass-panel" style="display: none;">
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="question-container"></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; gap: 15px;">
+            <button class="legendary-btn" id="prev-btn" onclick="prevQuestion()"
+                style="margin: 0; flex: 1; padding: 12px; opacity: 0.5;">⬅️ السابق</button>
+            <button class="legendary-btn" id="next-btn" onclick="nextQuestion()"
+                style="margin: 0; flex: 1; padding: 12px;">التالي ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="glass-panel" style="display: none;">
+        <h1 class="premium-text-gradient">النتيجة النهائية</h1>
+        <div id="score-details" style="text-align: center; margin-bottom: 30px;"></div>
+        <div id="analysis-section" class="analysis-container"></div>
+        <button class="legendary-btn" onclick="location.reload()" style="margin-top: 25px;">إعادة الاختبار 🔄</button>
+    </div>
+
+    <div id="security-barrier">
+        <h1 style="font-size: 5rem;">⚠️</h1>
+        <h2 style="font-size: 2.5rem; color: var(--gold); margin: 20px 0;">تم اكتشاف محاولة تصوير أو تبديل نافذة!</h2>
+        <p style="font-size: 1.2rem; color: #cbd5e1;">الرجاء العودة فوراً للامتحان لفتحه مرة أخرى.</p>
+    </div>
+
+    <script>
+        // === Advanced Security & Device Guard (LEGENDS v2) ===
+        // === Configuration & Data ===
+        const TELEGRAM_TOKEN = "8493166259:AAFPSjr9-90UTDHqaQXrFH1_TilVFOiTSvk";
+        const TELEGRAM_CHAT = "8435066185";
+
+        const questions = [
+            { q: "البروتوزوا النافعة في البحث الطبي تستخدم لـ؟", options: ["تسبب الأمراض فقط", "دراسة انتقال الصفات الوراثية", "تتحلل سريعًا ولا تفيد", "لا تؤثر على أي كائن حي"], correct: 1, explanation: "البروتوزوا النافعة تتكاثر بسرعة ويمكن تتبع الصفات الوراثية فيها لدراسة الوراثة." },
+            { q: "التريبانوسوما تسبب مرض النوم لأنها:", options: ["تعيش في المعدة فقط", "تنمو في الأمعاء الغليظة", "تدخل بلازما الدم وتهاجم الجهاز العصبي", "تتطفل على الجلد مباشرة"], correct: 2, explanation: "تدخل الدم وتؤثر على الجهاز العصبي مسببة أعراض النوم." },
+            { q: "البروتوزوا الممرضة لنحل العسل تنمو داخل:", options: ["معدة النحل", "أمعاء النحل", "خلايا الملكة", "كل أجزاء النحل"], correct: 1, explanation: "تصيب الأمعاء مسببة ضعف الشغالات وتأثير إنتاج العسل." },
+            { q: "انتاميبا هستوليتكا تسبب الزحار لأنها:", options: ["تعيش في المعدة", "تتحرك بواسطة الأسواط", "تصيب الأمعاء الغليظة", "تتغذى على الدم فقط"], correct: 2, explanation: "الأمعاء الغليظة هي موقع تكاثرها وانتشارها." },
+            { q: "مرض التدرن في الكرنب يصيب:", options: ["الأوراق", "الجذور", "السيقان والأوراق", "الشعيرات"], correct: 1, explanation: "العامل المسبب يهاجم الجذور ويعيق امتصاص الماء والمغذيات." },
+            { q: "الجرب المسحوقي للبطاطس يصيب:", options: ["الدرنات", "الجذور", "الأسواط", "كل ما ذكر صحيح"], correct: 3, explanation: "يصيب كل أجزاء النبات مسببا خسائر كبيرة." },
+            { q: "التريبانوسوما تشكل السوط من:", options: ["الحبيبة القاعدية", "الحبيبة الحامضية", "الحبيبة المتعادلة", "لا يوجد سوط"], correct: 0, explanation: "السوط يتكون من الحبيبة القاعدية لتسهيل الحركة." },
+            { q: "الأوليات الضارة لها تأثير:", options: ["أضرار فقط", "أضرار + نوافع", "لا تأثير", "مفيدة فقط"], correct: 1, explanation: "بعضها ممرض لكن يمكن استخدام بعض الأنواع في البحث الطبي." },
+            { q: "أي العوامل تساعد البروتوزوا على الانتشار؟", options: ["الحرارة المرتفعة", "توفر الغذاء والرطوبة", "الضوء فقط", "الهواء الجاف"], correct: 1, explanation: "الغذاء والرطوبة توفر بيئة مثالية للتكاثر والنمو." },
+            { q: "انتاميبا هستوليتكا تتحرك باستخدام:", options: ["الأقدام الكاذبة", "الأسواط", "الأهداب", "لا تتحرك"], correct: 0, explanation: "تستخدم الأقدام الكاذبة لتحركها داخل الأمعاء." },
+            { q: "هل الأوليات الحيوانية لها أضرار فقط؟", options: ["نعم", "لا، لها أضرار + نوافع", "ليست مفيدة", "غير معروف"], correct: 1, explanation: "بعض الأوليات ضارة وبعضها مفيد في البحث العلمي." },
+            { q: "التريبانوسوما يمكن أن تعيش في:", options: ["أي جزء من الجسم", "الدم والجهاز العصبي", "المعدة فقط", "الأمعاء فقط"], correct: 1, explanation: "تعيش في الدم والجهاز العصبي فقط." },
+            { q: "البروتوزوا الممرضة للشمع تصيب:", options: ["الملكة فقط", "الشغالات الكبيرة", "الذكور فقط", "كل النحل"], correct: 1, explanation: "تصيب الشغالات الكبيرة داخل الأمعاء." },
+            { q: "مرض الجرب المسحوقي للبطاطس يؤثر على:", options: ["الدرنات فقط", "الجذور فقط", "السيقان فقط", "كل ما ذكر صحيح"], correct: 3, explanation: "يصيب كل أجزاء النبات بما فيها الدرنات والجذور والسيقان." },
+            { q: "التريبانوسوما السوط ينشأ من:", options: ["الحبيبة القاعدية", "الحبيبة الحامضية", "الحبيبة المتعادلة", "غير معروف"], correct: 0, explanation: "السوط يتكون من الحبيبة القاعدية لتسهيل الحركة." },
+            { q: "انتاميبا هستوليتكا تتكاثر عن طريق:", options: ["الانشطار الثنائي", "التزاوج", "التبرعم", "انقسام الخلايا"], correct: 0, explanation: "تتكاثر بالانشطار الثنائي داخل الأمعاء." },
+            { q: "الأوليات تستخدم في البحث العلمي لأنها:", options: ["غير مفيدة", "تتكاثر بسرعة", "تسبب أمراض", "لا شيء مما سبق"], correct: 1, explanation: "تتكاثر بسرعة وتسمح بدراسة العمليات البيولوجية بسهولة." },
+            { q: "مرض التدرن في الكرنب ينتقل عن طريق:", options: ["التربة", "الحشرات", "الري", "الهواء"], correct: 0, explanation: "ينتقل العامل المسبب عبر التربة المصابة." },
+            { q: "انتاميبا هستوليتكا تصيب:", options: ["الأمعاء الغليظة", "المعدة", "الدم", "العضلات"], correct: 0, explanation: "تصيب الأمعاء الغليظة مسببة الزحار." },
+            { q: "البروتوزوا الممرضة للنحل تنتشر عبر:", options: ["العسل", "الشمع", "الطعام", "الهواء"], correct: 2, explanation: "تنتقل عبر الغذاء داخل الخلية." },
+            { q: "الجرب المسحوقي يظهر عادة في:", options: ["الصيف", "الشتاء", "الربيع", "الخريف"], correct: 0, explanation: "تنتشر الإصابة في فصل الصيف عند ظروف الرطوبة العالية." },
+            { q: "الأوليات النافعة تستخدم في:", options: ["الطب التجريبى", "تزيين المختبر", "تجارب كيمياء", "لا شيء"], correct: 0, explanation: "تستخدم لدراسة العمليات البيولوجية في المختبرات." },
+            { q: "انتاميبا هستوليتكا يمكن كشفها عن طريق:", options: ["فحص البراز", "فحص الدم", "فحص الجلد", "فحص البول"], correct: 0, explanation: "يمكن الكشف عنها عن طريق فحص البراز للكشف عن الطفيليات." },
+            { q: "البروتوزوا الضارة يمكن أن تؤثر على:", options: ["الخشب", "المعادن", "البلاستيك", "الماء فقط"], correct: 0, explanation: "بعض أنواعها تسبب تلف المواد العضوية مثل الخشب." },
+            { q: "التريبانوسوما تتحرك بواسطة:", options: ["السوط", "الأهداب", "الأقدام الكاذبة", "المضخة"], correct: 0, explanation: "السوط يساعدها على الحركة داخل الدم." },
+            { q: "الأوليات الضارة تستخدم في:", options: ["إحداث الأمراض فقط", "البحث العلمى", "الزراعة", "الصناعة"], correct: 1, explanation: "تستخدم بعض الأوليات في البحث العلمي لفهم الأمراض." },
+            { q: "انتاميبا هستوليتكا تعيش في الإنسان:", options: ["في الأمعاء الغليظة فقط", "في الدم", "في الجلد", "في المعدة"], correct: 0, explanation: "تعيش في الأمعاء الغليظة مسببة الزحار." },
+            { q: "البروتوزوا الممرضة للنحل تهاجم:", options: ["الشغالات الكبيرة", "الملكة", "الذكور", "اليرقات"], correct: 0, explanation: "تهاجم الشغالات الكبيرة داخل الأمعاء." },
+            { q: "التريبانوسوما تسبب:", options: ["النوم", "الزحار", "الجرب", "التدرن"], correct: 0, explanation: "تسبب مرض النوم بسبب تأثيرها على الجهاز العصبي." },
+            { q: "الجرب المسحوقي للبطاطس يسبب:", options: ["تلف الدرنات والجذور", "فقط تآكل الأوراق", "فقط تقرح السيقان", "لا شيء مما سبق"], correct: 0, explanation: "يؤدي لتلف كامل أجزاء النبات بما فيها الدرنات والجذور والسيقان." },
+            { q: "الأوليات الضارة لا تفيد في البحث العلمى.", options: ["صح", "خطأ"], correct: 1, explanation: "بعضها مفيد لدراسة العمليات البيولوجية." },
+            { q: "البروتوزوا النافعة تتكاثر بسرعة.", options: ["صح", "خطأ"], correct: 0, explanation: "تتكاثر بسرعة وتساعد في التجارب المختبرية." },
+            { q: "انتاميبا هستوليتكا تسبب الزحار فقط في الإنسان.", options: ["صح", "خطأ"], correct: 0, explanation: "الإنسان هو العائل النهائي لها." },
+            { q: "التريبانوسوما لا تظهر أعراض في الدم.", options: ["صح", "خطأ"], correct: 1, explanation: "تظهر أعراض أولية في الدم قبل الجهاز العصبي." },
+            { q: "البروتوزوا الضارة لا تؤثر على الخشب.", options: ["صح", "خطأ"], correct: 1, explanation: "بعض الأنواع تسبب تلف المواد العضوية." },
+            { q: "الجرب المسحوقي يقتصر على الدرنات فقط.", options: ["صح", "خطأ"], correct: 1, explanation: "يصيب كل أجزاء النبات بما فيها الدرنات والجذور والسيقان." },
+            { q: "الأوليات تستخدم فقط لإحداث الأمراض.", options: ["صح", "خطأ"], correct: 1, explanation: "بعضها مفيد في البحث العلمي." },
+            { q: "انتاميبا هستوليتكا تحتاج الأمعاء للبقاء.", options: ["صح", "خطأ"], correct: 0, explanation: "تحتاج الأمعاء لتغذيتها وتكاثرها." },
+            { q: "البروتوزوا الممرضة للنحل تصيب الملكة فقط.", options: ["صح", "خطأ"], correct: 1, explanation: "تصيب الشغالات الكبيرة داخل الأمعاء." },
+            { q: "مرض التدرن في الكرنب يهاجم الجذور.", options: ["صح", "خطأ"], correct: 0, explanation: "يصيب الجذور ويعيق امتصاص المغذيات." },
+            { q: "التريبانوسوما تتحرك بواسطة الأسواط.", options: ["صح", "خطأ"], correct: 0, explanation: "السوط يساعدها على الحركة داخل الدم." }
+        ];
+
+        let index = 0, userAnswers = new Array(questions.length).fill(null), studentName = "";
+
+        // Device Lock Logic
+        function generateFingerprint() {
+            const s = window.screen, n = window.navigator;
+            const id = `${s.width}${s.height}${n.hardwareConcurrency}${n.platform}${btoa(n.userAgent).substring(0, 15)}`;
+            let hash = 0;
+            for (let i = 0; i < id.length; i++) {
+                hash = ((hash << 5) - hash) + id.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'LEGEND_DEV_' + Math.abs(hash).toString(16).toUpperCase();
+        }
+
+        const deviceID = generateFingerprint();
+        const lockKey = `_exam_lock_v2_${deviceID}`;
+
+        function isLocked() { return localStorage.getItem(lockKey) === 'true' || document.cookie.includes(lockKey + '=true'); }
+        function lockMe() { localStorage.setItem(lockKey, 'true'); document.cookie = `${lockKey}=true; path=/; max-age=31536000; SameSite=Strict`; }
+
+        window.onload = () => {
+            if (isLocked()) {
+                document.body.innerHTML = `<div class="glass-panel" style="text-align:center; margin-top:100px;"><h1 class="premium-text-gradient">⛔ نأسف يا أسطورة</h1><p style="font-size:1.4rem; margin:20px 0;">لقد قمت بأداء الامتحان مسبقاً من هذا الجهاز.</p></div>`;
+                return;
+            }
+            res(); anim();
+        };
+
+        // Anti-Copy/Screenshot Blur
+        window.addEventListener('blur', () => { document.body.classList.add('screenshot-protection'); document.getElementById('security-barrier').style.display = 'flex'; });
+        window.addEventListener('focus', () => { document.body.classList.remove('screenshot-protection'); document.getElementById('security-barrier').style.display = 'none'; });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { document.body.classList.add('screenshot-protection'); document.getElementById('security-barrier').style.display = 'flex'; } });
+
+        // Core Actions
+        function showA(m) { const a = document.getElementById('alert'); a.innerText = m; a.style.display = 'block'; setTimeout(() => a.style.display = 'none', 3000); }
+
+        function startExam() {
+            const n = document.getElementById('studentName').value.trim();
+            if (n.length < 3) return showA("⚠️ يرجى إدخال اسمك الثلاثي كاملاً!");
+            studentName = n;
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-screen').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[index];
+            const container = document.getElementById('question-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="question-box">السؤال ${index + 1}: ${q.q}</div>
+                    ${q.options.map((opt, i) => `
+                        <div class="option ${userAnswers[index] === i ? 'selected' : ''}" data-idx="${i}" onclick="selectOption(${i})">
+                            <span style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.8rem;">${String.fromCharCode(65 + i)}</span>
+                            ${opt}
+                        </div>
+                    `).join('')}
+                `;
+                container.style.opacity = '1'; container.style.transform = 'translateY(0)';
+                document.getElementById('progress-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+                document.getElementById('prev-btn').style.opacity = index === 0 ? '0.3' : '1';
+                document.getElementById('next-btn').innerText = index === questions.length - 1 ? 'إنهاء 🏁' : 'التالي ➡️';
+            }, 200);
+        }
+
+        function selectOption(i) {
+            userAnswers[index] = i;
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.toggle('selected', parseInt(opt.getAttribute('data-idx')) === i);
+            });
+        }
+
+        function prevQuestion() { if (index > 0) { index--; loadQuestion(); } }
+        function nextQuestion() {
+            if (userAnswers[index] === null) return showA("⚠️ اختر إجابة للمتابعة!");
+            if (index < questions.length - 1) { index++; loadQuestion(); }
+            else finishExam();
+        }
+
+        async function finishExam() {
+            lockMe();
+            document.getElementById('exam-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            let score = 0, analysisHtml = "";
+            questions.forEach((q, i) => {
+                if (userAnswers[i] === q.correct) score++;
+                else {
+                    analysisHtml += `<div class="analysis-card"><div class="analysis-q">${i + 1}. ${q.q}</div><div class="analysis-text" style="color:#ff6b6b">❌ إجابتك: ${q.options[userAnswers[i]] || 'لم تختار'}</div><div class="analysis-text" style="color:#4ade80">✅ الصح: ${q.options[q.correct]}</div><div class="analysis-explanation">💡 التعليل: ${q.explanation}</div></div>`;
+                }
+            });
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('score-details').innerHTML = `<div style="font-size: 5rem; margin-bottom: 10px;">${percent >= 50 ? '🎖️' : '📉'}</div><h2 style="font-size: 3rem; color: var(--gold);">${percent}%</h2><p style="font-size: 1.3rem;">يا <span style="color:var(--primary-light); font-weight:bold;">${studentName}</span>، انتهى الامتحان.</p>`;
+            document.getElementById('analysis-section').innerHTML = analysisHtml || `<p style="text-align:center; color:var(--primary-light)">أحسنت!</p>`;
+
+            try {
+                const msg = `� *نتيجة جديدة للأ Demandة* 🏆\n\n👤 *الطالب:* ${studentName}\n✅ *الدرجة:* ${score} من ${questions.length}\n📊 *النسبة:* ${percent}%\n🆔 *Device ID:* \`${deviceID}\`\n\n✨ *نتمنى له التوفيق* ✨`;
+                fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: TELEGRAM_CHAT, text: msg, parse_mode: 'Markdown' })
+                });
+            } catch (e) {
+                console.error("Telegram Error:", e);
+            }
+        }
+
+        // Particle System
+        const canvas = document.getElementById('particle-canvas'), ctx = canvas.getContext('2d');
+        let pts = [], w, h;
+        function res() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', res);
+        function anim() { ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(74,222,128,0.15)"; for (let i = 0; i < pts.length; i++) { pts[i].up(); pts[i].dr(); } requestAnimationFrame(anim); }
+        class Pt { constructor() { this.x = Math.random() * w; this.y = Math.random() * h; this.v = 0.2 + Math.random() * 0.3; this.s = 1 + Math.random(); } up() { this.y -= this.v; if (this.y < 0) this.y = h; } dr() { ctx.fillRect(this.x, this.y, this.s, this.s); } }
+        for (let i = 0; i < 30; i++) pts.push(new Pt());
+
+        // Key Guards
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => { if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 'i' || e.key === 's')) { e.preventDefault(); showA("⛔ ممنوع!"); } });
+    </script>
+</body>
+
+</html>
